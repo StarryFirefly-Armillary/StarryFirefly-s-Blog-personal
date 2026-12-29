@@ -1,9 +1,25 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
 {% block title %}404 - 页面不存在{% endblock %}
 {% block content %}
-<div class="empty-state" style="text-align:center; margin-top:100px;">
-    <h2>404</h2>
-    <p>页面不存在</p>
-    <a href="{{ url_for('index') }}">← 返回首页</a>
+<div class="error-page">
+    <svg class="error-illustration" width="180" height="140" viewBox="0 0 180 140" fill="none">
+        <circle cx="90" cy="70" r="55" fill="var(--card-bg)" stroke="var(--border)" stroke-width="2"/>
+        <text x="90" y="64" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="700" fill="var(--primary)">404</text>
+        <text x="90" y="90" text-anchor="middle" dominant-baseline="central" font-size="12" fill="var(--text-secondary)">页面走丢了</text>
+        <circle cx="62" cy="42" r="3" fill="var(--primary)" opacity="0.3">
+            <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="118" cy="52" r="2.5" fill="var(--danger)" opacity="0.3">
+            <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="100" cy="100" r="2" fill="var(--primary)" opacity="0.4">
+            <animate attributeName="opacity" values="0.4;0.9;0.4" dur="1.8s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="75" cy="105" r="1.8" fill="var(--primary)" opacity="0.2">
+            <animate attributeName="opacity" values="0.2;0.6;0.2" dur="3s" repeatCount="indefinite"/>
+        </circle>
+    </svg>
+    <p class="error-hint">你访问的页面不存在或已被移除</p>
+    <a href="{{ url_for('index') }}" class="btn">返回首页</a>
 </div>
 {% endblock %}

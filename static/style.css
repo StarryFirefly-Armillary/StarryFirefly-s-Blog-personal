@@ -1,4 +1,4 @@
-/* === Reset & Base === */
+﻿/* === Reset & Base === */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; color-scheme: light dark; }
 
@@ -26,6 +26,7 @@ body {
     display: flex;
     flex-direction: column;
     position: relative;
+    padding-top: 52px;
 }
 
 .bg-wrapper {
@@ -80,7 +81,12 @@ a:hover { color: var(--primary-hover); }
     background: var(--card-bg);
     border-bottom: 1px solid var(--border);
     padding: 14px 0 18px 0;
-    margin-bottom: 8px;
+    margin: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
 }
 .navbar .container {
     display: flex;
@@ -132,7 +138,9 @@ a:hover { color: var(--primary-hover); }
     -webkit-filter: none !important;
     transition: border-color 0.2s, transform 0.2s;
 }
-.nav-avatar:hover { border-color: var(--primary); transform: scale(1.1); }
+@media (hover: hover) and (pointer: fine) {
+    .nav-avatar:hover { border-color: var(--primary); transform: scale(1.1); }
+}
 .nav-avatar-text {
     display: inline-flex;
     align-items: center;
@@ -207,7 +215,7 @@ a:hover { color: var(--primary-hover); }
 main {
     flex: 1;
     padding: 56px 0 48px;
-    animation: fadeInUp 0.5s ease;
+    animation: fadeInUp 400ms ease-out;
 }
 
 /* === Flash Messages === */
@@ -438,8 +446,8 @@ main {
 }
 .pin-off { color: var(--text-secondary); }
 .article-card .summary { font-size: 0.95rem; color: #475569; margin-bottom: 12px; }
-.read-more { font-size: 0.9rem; transition: margin-left 0.2s; }
-.read-more:hover { margin-left: 4px; }
+.read-more { font-size: 0.9rem; display: inline-block; transition: transform 200ms ease-out, color 0.2s; }
+.read-more:hover { transform: translateX(4px); }
 
 /* Quill font classes — must be in global CSS for frontend rendering */
 .ql-font-yahei  { font-family: 'Microsoft YaHei','微软雅黑',sans-serif !important; }
@@ -476,8 +484,9 @@ main {
 .code-row { display: flex; align-items: baseline; line-height: 1.6; min-height: 1.6em; }
 .code-ln { flex-shrink: 0; min-width: 28px; text-align: right; color: #64748b; user-select: none; padding-right: 8px; font-size: 0.78rem; }
 .code-txt { flex: 1; white-space: pre; color: #e2e8f0; padding-right: 20px; }
-.code-copy-btn { position: absolute; top: 6px; right: 10px; padding: 3px 10px; font-size: 0.78rem; color: #94a3b8; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; cursor: pointer; transition: all 0.2s; font-family: inherit; line-height: 1.5; z-index: 1; user-select: none; }
+.code-copy-btn { position: absolute; top: 6px; right: 10px; padding: 3px 10px; font-size: 0.78rem; color: #94a3b8; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; cursor: pointer; transition: color 150ms ease-out, background 150ms ease-out, border-color 150ms ease-out; font-family: inherit; line-height: 1.5; z-index: 1; user-select: none; }
 .code-copy-btn:hover { color: #e2e8f0; background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.25); }
+.code-copy-btn:active { transform: scale(0.95); }
 .code-copy-btn.copied { color: #4ade80; border-color: #4ade80; }
 @media (prefers-color-scheme: dark) {
     .single-article .content pre { background: #0d1117; }
@@ -493,7 +502,7 @@ main {
     border-radius: 6px;
     max-height: 900px;
     object-fit: contain;
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition: transform 200ms, box-shadow 200ms;
     animation: fadeIn 0.5s ease;
 }
 .single-article .content img:hover {
@@ -507,7 +516,7 @@ main {
     margin: 20px auto;
     border-radius: 6px;
     max-height: 900px;
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition: transform 200ms, box-shadow 200ms;
     animation: fadeIn 0.5s ease;
 }
 .single-article .content video:hover {
@@ -664,7 +673,7 @@ main {
     padding: 3px 12px;
     margin-top: 8px;
     border-radius: 14px;
-    transition: all 0.18s;
+    transition: color 0.18s, border-color 0.18s, background 0.18s;
 }
 .btn-reply:hover {
     color: var(--primary);
@@ -723,7 +732,7 @@ main {
     padding: 4px 12px;
     border: 1px solid transparent;
     border-radius: 4px;
-    transition: all 0.18s;
+    transition: color 0.18s, border-color 0.18s, background 0.18s;
 }
 .btn-delete-comment:hover {
     color: var(--danger);
@@ -779,7 +788,7 @@ main {
     font-size: 0.9rem;
     color: var(--text-secondary);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: color 0.2s, background 0.2s, border-color 0.2s;
     white-space: nowrap;
     user-select: none;
 }
@@ -929,7 +938,7 @@ main {
     border-radius: 10px;
     text-decoration: none;
     color: #fff;
-    transition: all 0.25s ease;
+    transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out, background 200ms ease-out;
     box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 .attachment-card a:hover {
@@ -984,7 +993,7 @@ main {
     align-items: center;
     justify-content: center;
     font-size: 1.1rem;
-    transition: all 0.2s ease;
+    transition: background 200ms ease-out, transform 200ms ease-out;
 }
 .attachment-card a:hover .att-dl-btn {
     background: #2563eb;
@@ -1014,7 +1023,7 @@ main {
     background: var(--card-bg);
     cursor: pointer;
     color: var(--text);
-    transition: all 0.18s;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
     font-family: inherit;
 }
 .img-size-bar button:hover {
@@ -1112,6 +1121,83 @@ main {
     background: var(--primary);
     color: #fff;
     border-color: var(--primary);
+}
+
+.page-prev, .page-next {
+    display: inline-block;
+    padding: 4px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    transition: background 200ms ease-out, color 200ms ease-out, transform 200ms ease-out;
+}
+.page-prev:hover, .page-next:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+.page-prev:active, .page-next:active {
+    transform: scale(0.95);
+}
+
+
+/* === Back to Top === */
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 200ms ease-out, transform 200ms ease-out, visibility 0s 200ms;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity 200ms ease-out, transform 200ms ease-out, visibility 0s;
+}
+.back-to-top:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+.back-to-top:active {
+    transform: scale(0.92);
+}
+
+/* === Error Page (404) === */
+.error-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    text-align: center;
+    animation: fadeIn 500ms ease-out;
+}
+.error-illustration {
+    margin-bottom: 24px;
+    opacity: 0.9;
+}
+.error-hint {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 28px;
 }
 
 /* === Footer === */
@@ -1479,7 +1565,7 @@ footer {
     .btn { width: 100%; text-align: center; }
     .admin-actions { width: 100%; }
     .admin-actions .btn { flex: 1; text-align: center; }
-    .btn-small { min-height: 36px; }
+    .btn-small { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 }
 
 /* === Dark Mode === */
@@ -1499,7 +1585,7 @@ footer {
     .bg-wrapper { background: #0b1120; }
     .bg-blur::after { background: rgba(15, 23, 42, 0.65); }
 
-    .navbar { background: rgba(15, 23, 42, 0.92); border-bottom-color: var(--border); }
+    .navbar { background: var(--card-bg); border-bottom-color: var(--border); }
     .admin-table th { background: #1a2332; }
     .admin-table tbody tr:hover { background: #1a2332; }
     .comment:hover, .reply:hover { background: #1a2332; }

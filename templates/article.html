@@ -1,50 +1,6 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
 {% block title %}{{ article.title }} - 繁星绘流萤{% endblock %}
 {% block content %}
-<style>
-/* Attachment card — defined here so Quill can't strip them */
-.attachment-card { margin: 18px 0; }
-.attachment-card a {
-    display: flex; align-items: center; gap: 14px;
-    padding: 16px 20px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    text-decoration: none; color: #1e293b;
-    transition: all 0.25s ease;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-}
-.attachment-card a:hover {
-    border-color: #93c5fd;
-    background: #eff6ff;
-    box-shadow: 0 6px 16px rgba(59,130,246,0.12);
-    transform: translateY(-2px);
-}
-.att-icon {
-    width: 44px; height: 44px; border-radius: 10px;
-    background: #dbeafe; color: #3b82f6;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.3rem; flex-shrink: 0;
-    transition: transform 0.2s ease;
-}
-.attachment-card a:hover .att-icon { transform: scale(1.08); }
-.att-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.att-name {
-    font-size: 0.92rem; font-weight: 500;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.att-size { font-size: 0.78rem; color: #64748b; }
-.att-dl-btn {
-    flex-shrink: 0; width: 42px; height: 42px; border-radius: 10px;
-    background: #3b82f6; color: #fff;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.1rem;
-    transition: all 0.2s ease;
-}
-.attachment-card a:hover .att-dl-btn {
-    background: #2563eb; transform: scale(1.1);
-}
-</style>
 <article class="single-article">
     <h1>{% if article.pinned %}<span class="pin-badge">置顶</span>{% endif %}<span class="article-title-text">{{ article.title }}</span></h1>
     <div class="meta">
@@ -194,6 +150,23 @@
 <script>
 function toggleReply(id) { var f = document.getElementById('reply-form-' + id); f.style.display = f.style.display === 'none' ? 'block' : 'none'; }
 function toggleEdit(id) { var f = document.getElementById('edit-form-' + id); f.style.display = f.style.display === 'none' ? 'block' : 'none'; }
+
+    /* Auto-scroll to comments after posting */
+    (function() {
+        if (window.location.hash === '#comments' || sessionStorage.getItem('scrollToComments')) {
+            sessionStorage.removeItem('scrollToComments');
+            var section = document.querySelector('.comments-section');
+            if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        var form = document.querySelector('.comment-form');
+        if (form) {
+            form.addEventListener('submit', function() { sessionStorage.setItem('scrollToComments', '1'); });
+        }
+        /* Also handle reply forms */
+        document.querySelectorAll('.reply-form form, .edit-form form').forEach(function(f) {
+            f.addEventListener('submit', function() { sessionStorage.setItem('scrollToComments', '1'); });
+        });
+    })();
 
 // splitHtml: splits HTML by \n outside of tags, balances open tags across lines
 function splitHtmlLines(html) {
